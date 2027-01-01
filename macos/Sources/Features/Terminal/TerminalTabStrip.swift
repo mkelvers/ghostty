@@ -104,7 +104,7 @@ final class TerminalTabStripModel: ObservableObject {
     }
 }
 
-/// A tmux-style status strip: `1:title  2:title`, active tab inverted.
+/// A tmux-style status strip: `1:title  2:title`, active tab brighter.
 struct TerminalTabStripView: View {
     @ObservedObject var model: TerminalTabStripModel
 
@@ -124,18 +124,17 @@ struct TerminalTabStripView: View {
                         .fixedSize()
                         .padding(.horizontal, 8)
                         .frame(maxHeight: .infinity)
-                        .foregroundColor(tab.isSelected ? .black : .white.opacity(0.65))
-                        .background(tab.isSelected ? Color.white.opacity(0.85) : .clear)
+                        .foregroundColor(.primary.opacity(tab.isSelected ? 0.8 : 0.4))
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
             Spacer(minLength: 0)
         }
+        // Lines up with the terminal text at the usual window padding.
+        .padding(.horizontal, 12)
         .font(.system(size: 12, design: .monospaced))
         .frame(height: Self.height)
         .frame(maxWidth: .infinity)
-        // Darkens whatever the window shows behind it, so the strip follows
-        // background-opacity and blur but stays distinct from the terminal.
-        .background(Color.black.opacity(0.3))
     }
 }
