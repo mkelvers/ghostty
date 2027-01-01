@@ -23,6 +23,10 @@ class TransparentTitlebarTerminalWindow: TerminalWindow {
     override func awakeFromNib() {
         super.awakeFromNib()
 
+        // The bottom tab strip already shows the title. Hiding it here keeps the
+        // titlebar itself, so the window can still be dragged.
+        titleVisibility = .hidden
+
         // Setup all the KVO we will use, see the docs for the respective functions
         // to learn why we need KVO.
         setupKVO()
