@@ -124,7 +124,7 @@ struct TerminalTabStripView: View {
                         .fixedSize()
                         .padding(.horizontal, 8)
                         .frame(maxHeight: .infinity)
-                        .foregroundColor(.primary.opacity(tab.isSelected ? 0.8 : 0.4))
+                        .foregroundColor(.primary.opacity(tab.isSelected ? 0.8 : 0.5))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
